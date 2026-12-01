@@ -617,6 +617,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -666,9 +669,221 @@ footer {
 }
 
 .announcement-banner {
-  background-color: #4caf50;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 12px 18px;
+  border: 1px solid #b5dcc4;
+  border-radius: 8px;
+  background: #eaf7ee;
+  color: #155d35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.announcement-load-error {
+  margin-bottom: 8px;
+  color: var(--error);
+}
+
+#announcements-dialog {
+  width: min(940px, calc(100% - 32px));
+  max-height: min(90vh, 900px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--text-primary);
+  box-shadow: 0 24px 70px rgba(0, 0, 40, 0.3);
+}
+
+#announcements-dialog::backdrop {
+  background: rgba(15, 23, 55, 0.65);
+}
+
+.announcements-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: linear-gradient(120deg, #1a237e, #454f9d);
   color: white;
-  text-align: center;
-  padding: 15px;
+}
+
+.announcements-dialog-header h3 {
+  margin: 3px 0 6px;
+  font-size: 1.4rem;
+}
+
+.announcements-dialog-header p {
+  color: #e4e8ff;
+}
+
+.announcements-eyebrow {
+  font-size: 0.72rem;
   font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dialog-close {
+  align-self: flex-start;
+  padding: 0 8px;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.announcements-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 24px;
+  padding: 24px 28px 28px;
+}
+
+.announcements-layout h4 {
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.announcements-hint {
+  margin-top: 5px;
+  color: #5e6572;
+  font-size: 0.8rem;
+}
+
+.announcements-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.announcement-item,
+.announcements-empty {
+  padding: 14px;
+  border: 1px solid #e0e4ef;
+  border-radius: 10px;
+  background: #fafbff;
+}
+
+.announcement-item-message {
+  margin-top: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-status {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #eaf7ee;
+  color: #155d35;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.status-scheduled {
+  background: #e9edff;
+  color: #344498;
+}
+
+.status-expired {
+  background: #eeeef1;
+  color: #555b66;
+}
+
+.announcement-item-actions,
+.announcement-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.secondary-button {
+  background: #e9edfa;
+  color: #263576;
+}
+
+.delete-announcement {
+  background: #fcebed;
+  color: #a51d2d;
+}
+
+.announcement-form {
+  align-self: start;
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #e0e4ef;
+  border-radius: 10px;
+  background: #f5f7fc;
+}
+
+.announcement-form label {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.announcement-form label span {
+  color: #5e6572;
+  font-weight: normal;
+}
+
+.announcement-form input,
+.announcement-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bfc7d8;
+  border-radius: 6px;
+  background: white;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.announcement-form textarea {
+  resize: vertical;
+}
+
+.announcement-feedback {
+  margin: 16px 28px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.announcement-feedback.success {
+  background: var(--success-light);
+  color: #155d35;
+}
+
+.announcement-feedback.error {
+  background: var(--error-light);
+  color: var(--error);
+}
+
+#announcements-dialog :focus-visible,
+#manage-announcements-button:focus-visible {
+  outline: 3px solid #ffab40;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .announcements-layout {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .announcements-dialog-header {
+    padding: 20px;
+  }
 }
