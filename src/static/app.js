@@ -281,7 +281,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Format schedule for display - handles both old and new format
   function formatSchedule(details) {
     // If schedule_details is available, use the structured data
-    if (details.schedule_details) {
+    if (
+      details.schedule_details &&
+      details.schedule_details.start_time &&
+      details.schedule_details.end_time
+    ) {
       const days = details.schedule_details.days.join(", ");
 
       // Convert 24h time format to 12h AM/PM format for display
@@ -324,6 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
       name.includes("music") ||
       name.includes("theater") ||
       name.includes("drama") ||
+      name.includes("manga") ||
       desc.includes("creative") ||
       desc.includes("paint")
     ) {
